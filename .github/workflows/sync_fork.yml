@@ -51,7 +51,8 @@ jobs:
                       echo "仅 workflow 文件冲突，按本地版本消解"
                   fi
 
-                  # 保留本地 workflow 文件（含已手动禁用的 docker-image.yml）
+                  # 保留本地 workflow 文件（含已手动禁用的 docker-image.yml），同时剔除上游新增的 workflow
+                  git rm -rf --ignore-unmatch .github/workflows
                   git checkout origin/main -- .github/workflows
                   git add -A
 
